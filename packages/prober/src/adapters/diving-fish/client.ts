@@ -11,7 +11,7 @@ import type { DivingFishPlayerQuery, DivingFishRatingRankEntry } from "./types";
  * |------|------|
  * | （无 token） | `getPlayer` 公开 B50 查询 |
  * | `importToken` | 暴露 `me()` → 当前账号完整成绩 |
- * | `developerToken` | `getPlayer` 走 `/dev/player/records` |
+ * | `developerToken` | 已弃用；`getPlayer` 走旧完整成绩接口 |
  * | `baseURL` | API 根，默认官方 maimaidxprober |
  */
 export interface DivingFishClientOptions {
@@ -21,8 +21,12 @@ export interface DivingFishClientOptions {
    */
   importToken?: string;
   /**
-   * 开发者 Token（水鱼申请）。
-   * 传入后 `getPlayer` 使用完整成绩接口（支持 `getScores`）。
+   * 旧开发者 Token；传入后 `getPlayer` 创建懒加载的完整成绩玩家对象。
+   *
+   * @deprecated 水鱼官方旧接口自 2027-01-01 00:00（UTC+8）起返回 HTTP 410。
+   * 仅查询公开 B50 时不要传入此选项；查询自己的完整成绩可使用 Import-Token 的 `me()`。
+   * 第三方完整成绩查询需按 [官方 OAuth 迁移指南](https://maimai.diving-fish.com/manual/docs/developer/oauth-migration/) 迁移。
+   * 本包目前未实现 OAuth 查询，保留此选项仅用于仍支持旧接口的服务。
    */
   developerToken?: string;
   /** API 根地址；默认官方 `maimaidxprober` */
@@ -48,6 +52,8 @@ export type DivingFishClient<O extends DivingFishClientOptions = DivingFishClien
    *
    * @param query - `{ username }` 或 `{ qq }`
    * @returns 已绑定身份的 {@link ProberPlayer}
+   * @remarks 传入旧 developerToken 时仅创建对象，不发起请求；官方接口停服后，
+   * 实际调用档案或成绩查询方法才会收到 HTTP 410。
    * @throws {DivingFishProberError} 用户不存在、隐私限制、网络错误等
    */
   getPlayer(
@@ -89,7 +95,7 @@ export type DivingFishClient<O extends DivingFishClientOptions = DivingFishClien
  * 将水鱼 API 映射为通用 {@link ProberPlayer} / `PlayerProfile` / `Bests`。
  *
  * @typeParam O - 选项类型（决定是否暴露 `me`）
- * @param options - 可选 Import-Token / Developer-Token / baseURL
+ * @param options - 可选 Import-Token / baseURL（旧 Developer-Token 已弃用）
  * @returns 条件类型客户端，见 {@link DivingFishClient}
  *
  * @example 公开查 B50
@@ -105,12 +111,6 @@ export type DivingFishClient<O extends DivingFishClientOptions = DivingFishClien
  * const bests = await me.getBests();
  * ```
  *
- * @example Developer-Token 按 QQ 查完整成绩
- * ```ts
- * const client = createDivingFishClient({ developerToken });
- * const player = await client.getPlayer({ qq: 123456789 });
- * const scores = await player.getScores();
- * ```
  */
 export function createDivingFishClient<O extends DivingFishClientOptions>(
   options?: O,

@@ -187,6 +187,79 @@ void test("Diving-Fish exposes score queries only for complete-record clients", 
   }
 });
 
+void test("Diving-Fish preserves legacy HTTP 410 without falling back to public B50", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests: string[] = [];
+  globalThis.fetch = async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    const path = url.pathname;
+    const headers = new Headers(init?.headers);
+    requests.push(path);
+    if (["/api/dev/player/records", "/api/dev/player/record", "/api/query/plate"].includes(path)) {
+      assert.equal(headers.get("Developer-Token"), "dev-token");
+      return new Response(null, { status: 410 });
+    }
+    if (path === "/api/query/player") {
+      assert.equal(headers.has("Developer-Token"), false);
+      return jsonResponse({ rating: 15_000, nickname: "Public", charts: { dx: [record], sd: [] } });
+    }
+    if (path === "/api/player/records") {
+      assert.equal(headers.get("Import-Token"), "import-token");
+      assert.equal(headers.has("Developer-Token"), false);
+      return jsonResponse({ rating: 15_000, nickname: "Import", records: [record] });
+    }
+    if (path === "/api/music_data") {
+      return jsonResponse([{ id: 1, basic_info: { is_new: true } }]);
+    }
+    throw new Error(`Unexpected request: ${url.href}`);
+  };
+
+  try {
+    const baseURL = "https://example.test/api/";
+    const client = createDivingFishClient({
+      baseURL,
+      developerToken: "dev-token",
+      importToken: "import-token",
+    });
+    const player = await client.getPlayer({ qq: 123456 });
+    assert.deepEqual(requests, []);
+
+    const isGone = (error: unknown) => isDivingFishProberError(error) && error.status === 410;
+    await Promise.all([
+      assert.rejects(player.getProfile(), isGone),
+      assert.rejects(player.getBests(), isGone),
+      assert.rejects(player.getScores(), isGone),
+    ]);
+    assert.deepEqual(requests, ["/api/dev/player/records"]);
+
+    await assert.rejects(player.getScoresBySongIds(1), isGone);
+    await assert.rejects(player.getVersionScores(["maimai でらっくす PRiSM"]), isGone);
+    assert.deepEqual(requests, [
+      "/api/dev/player/records",
+      "/api/dev/player/record",
+      "/api/query/plate",
+    ]);
+
+    const publicPlayer = await createDivingFishClient({ baseURL }).getPlayer({
+      username: "public",
+    });
+    assert.equal((await publicPlayer.getProfile()).name, "Public");
+    assert.equal((await publicPlayer.getBests()).dx_total, 330);
+
+    const me = client.me();
+    assert.equal((await me.getProfile()).name, "Import");
+    assert.equal((await me.getBests()).dx_total, 330);
+    assert.equal((await me.getScores())[0]?.id, 1);
+    assert.deepEqual(requests.slice(3), [
+      "/api/query/player",
+      "/api/player/records",
+      "/api/music_data",
+    ]);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 void test("Diving-Fish retries rejected player data and music metadata loads", async () => {
   const originalFetch = globalThis.fetch;
   let recordsAttempts = 0;
