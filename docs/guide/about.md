@@ -27,7 +27,7 @@ mai-kit 是面向 **舞萌 DX（maimai DX）** 玩家与开发者的 TypeScript 
 当使用 Diving-Fish 适配时，可能访问 [diving-fish.com](https://www.diving-fish.com/) 的公开或鉴权接口：
 
 - 公开 B50 查询（受对方隐私设置影响）
-- Import-Token / Developer-Token 下的完整成绩
+- Import-Token 下自己的完整成绩；旧 Developer-Token 接口自 2027-01-01 00:00（UTC+8）起停止服务
 - 公开 Rating 排行
 - 曲目表 `music_data`、谱面统计 `chart_stats`、封面 `covers`
 
