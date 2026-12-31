@@ -26,7 +26,7 @@ mai-kit 按数据来源和处理阶段拆包。只安装实际需要的部分；
 目前内置两个适配：
 
 - [落雪查分器（LXNS）](https://maimai.lxns.net/)：个人令牌的完整成绩 / 历史 / 排行，以及开发者令牌的按玩家查询
-- [Diving-Fish（水鱼）](https://www.diving-fish.com/maimaidx/prober/)：公开 B50 / Rating 排行、Import-Token、Developer-Token（完整、按曲目、按版本）
+- [Diving-Fish（水鱼）](https://www.diving-fish.com/maimaidx/prober/)：公开 B50 / Rating 排行、Import-Token 完整成绩；旧 Developer-Token 接口自 2027-01-01 00:00（UTC+8）起停止服务，见[官方 OAuth 迁移指南](https://maimai.diving-fish.com/manual/docs/developer/oauth-migration/)
 
 两种适配返回相同形态的 `profile` 和 `bests`，可以直接传给 `Draw.poster()`。
 通用档案只要求昵称与 Rating；好友码、段位、阶级和装备 id 仅在数据源实际提供时存在，

@@ -1,5 +1,11 @@
 # @mai-kit/prober
 
+## 0.3.1
+
+### Patch Changes
+
+- 4ccd9a2: 标记水鱼 Developer-Token 选项已弃用，说明官方接口停服时间及公开 B50、Import-Token 的不受影响路径；补充 HTTP 410 回归测试。保持既有请求行为与公开 API 不变。
+
 ## 0.3.0
 
 ### Minor Changes

@@ -90,26 +90,31 @@ const me = createDivingFishClient({ importToken: "<import-token>" }).me();
 await me.getBests();
 await me.getScores();
 
-// Developer-Token：按用户名 / QQ 拉完整成绩
-const dev = createDivingFishClient({ developerToken: "<dev-token>" });
-const other = await dev.getPlayer({ qq: 123456 });
-await other.getScores();
-await other.getScoresBySongIds([834, 10_834]);
-await other.getVersionScores(["maimai でらっくす PRiSM"]);
-
 // 公开 Rating 排行（无需 token）
 const ranking = await client.getRatingRanking();
 ```
 
+> [!WARNING]
+> 水鱼官方自 **2027-01-01 00:00（UTC+8）** 起停止 Developer-Token 接口，
+> `/dev/player/records`、`/dev/player/record` 和 `/query/plate` 将返回 HTTP 410。
+> 传入 `developerToken` 时，`getPlayer()` 仅创建玩家对象，实际调用
+> `getProfile()`、`getBests()`、`getScores()`、`getScoresBySongIds()` 或
+> `getVersionScores()` 才会请求上述接口。
+> 仅查询公开 B50 时请不要传入 `developerToken`；查询自己的完整成绩仍可使用
+> Import-Token 的 `me()`。第三方完整成绩查询需要按
+> [水鱼官方 OAuth 迁移指南](https://maimai.diving-fish.com/manual/docs/developer/oauth-migration/)
+> 迁移，本包目前未实现该 OAuth 查询能力。旧选项暂保留兼容仍支持旧接口的服务，
+> 不会自动降级至公开 B50。
+
 联调可用 `getTestPlayer()`（官方固定测试数据）。  
 水鱼没有 `getRecents` / `getTrend` / `getHeatmap` / `getScoreHistory` 的对等公开接口，因此
-返回类型不包含这些方法。公开 B50 查询也不暴露 `getScores`；Import-Token、Developer-Token
-和 `getTestPlayer()` 返回 `ScoresProberPlayer`，可以查询并筛选完整 records。
+返回类型不包含这些方法。公开 B50 查询也不暴露 `getScores`；Import-Token 和
+`getTestPlayer()` 返回 `ScoresProberPlayer`，可以查询并筛选完整 records。
 
 `getRatingRanking()` 是水鱼适配专属的站点排行能力，返回未开启隐私且 Rating 非零的
 用户，并由适配按 Rating 降序排列；它不属于绑定某一玩家的 `ProberPlayer`。
 
-Developer-Token 玩家还映射了官方 `/dev/player/record` 与 `/query/plate`：前者按一个或多个
+旧 Developer-Token 玩家类型还映射了 `/dev/player/record` 与 `/query/plate`：前者按一个或多个
 曲目 id 精确取成绩，后者按官方版本名称取牌子范围成绩。按版本成绩缺少 DX 分、定数和评级，
 因此使用 `DivingFishVersionScore`，不会用 `0` 补成完整 `Score`。
 
