@@ -31,7 +31,7 @@
     "ci:publish": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1",
+    "@changesets/cli": "^3.2.0",
     "@types/node": "^24.19.5",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
