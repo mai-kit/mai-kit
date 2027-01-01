@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Draw, BEST_HEIGHT, BEST_WIDTH, POSTER_HEIGHT, POSTER_WIDTH } from "@mai-kit/draw";
 import type { PosterData } from "@mai-kit/draw";
+import { LevelIndex } from "@mai-kit/prober";
 import type { Bests } from "@mai-kit/prober";
 
 /**
@@ -46,7 +47,7 @@ const fixedData: PosterData = {
       id: i + 1,
       song_name: i < 10 ? seed.song_name : `${seed.song_name} #${i + 1}`,
       type: i % 2 === 0 ? ("dx" as const) : ("standard" as const),
-      level_index: 3,
+      level_index: LevelIndex.MASTER,
       achievements: 100.9 - (i % 17) * 0.05,
       dx_score: 330 - (i % 20),
       dx_max: 339,

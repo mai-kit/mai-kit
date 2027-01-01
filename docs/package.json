@@ -11,10 +11,10 @@
     "test:generated": "node --test tests/*.test.js"
   },
   "devDependencies": {
-    "typedoc": "^0.28.14",
-    "typedoc-plugin-markdown": "^4.9.0",
-    "typedoc-vitepress-theme": "^1.1.2",
-    "vite": "^5.4.21",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.2",
+    "typedoc-vitepress-theme": "^1.1.4",
+    "vite": "^6.4.6",
     "vitepress": "^1.6.4"
   }
 }

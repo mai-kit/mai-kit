@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Draw, isDrawError } from "@mai-kit/draw";
 import type { AssetSource } from "@mai-kit/draw";
+import { LevelIndex } from "@mai-kit/prober";
 import type { Bests, Score } from "@mai-kit/prober";
 
 const score: Score = {
   id: 42,
   song_name: "Test Song",
   type: "dx",
-  level_index: 3,
+  level_index: LevelIndex.MASTER,
   achievements: 100.5,
   dx_score: 1000,
   dx_rating: 300,

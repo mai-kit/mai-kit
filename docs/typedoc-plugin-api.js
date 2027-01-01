@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Comment, CommentTag, Converter, ReflectionKind, Renderer } from "typedoc";
+import { Comment, CommentTag, Converter, Reflection, ReflectionKind, Renderer } from "typedoc";
 
 import {
   categoryFor,
@@ -398,10 +398,10 @@ function stripMemberRelations(reflection) {
   if ("indexSignatures" in reflection && Array.isArray(reflection.indexSignatures)) {
     for (const signature of reflection.indexSignatures) stripMemberRelations(signature);
   }
-  if ("getSignature" in reflection && reflection.getSignature) {
+  if ("getSignature" in reflection && reflection.getSignature instanceof Reflection) {
     stripMemberRelations(reflection.getSignature);
   }
-  if ("setSignature" in reflection && reflection.setSignature) {
+  if ("setSignature" in reflection && reflection.setSignature instanceof Reflection) {
     stripMemberRelations(reflection.setSignature);
   }
 }
