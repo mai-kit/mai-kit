@@ -20,7 +20,7 @@ function assertConditionalApi(): void {
   // @ts-expect-error 无个人令牌时没有 me()
   devClient.me();
 }
-void assertConditionalApi;
+assert.equal(typeof assertConditionalApi, "function");
 
 const score = {
   id: 1,

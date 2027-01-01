@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { LevelIndex } from "@mai-kit/shared";
 import type {
   Bests,
   Collection,
@@ -16,7 +17,13 @@ import type {
 import type { LxnsYearInReview } from "./lxns-player";
 
 const songTypeSchema = z.literal(["standard", "dx", "utage"]);
-const levelIndexSchema = z.literal([0, 1, 2, 3, 4]);
+const levelIndexSchema = z.literal([
+  LevelIndex.BASIC,
+  LevelIndex.ADVANCED,
+  LevelIndex.EXPERT,
+  LevelIndex.MASTER,
+  LevelIndex.RE_MASTER,
+]);
 const fcTypeSchema = z.literal(["app", "ap", "fcp", "fc"]);
 const fsTypeSchema = z.literal(["fsdp", "fsd", "fsp", "fs", "sync"]);
 const rateTypeSchema = z.literal([

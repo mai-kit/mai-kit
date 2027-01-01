@@ -37,6 +37,11 @@ updates:
       day: monday
       time: "04:00"
       timezone: Asia/Shanghai
+    # Action 大版本常带破坏性输入变更，留给手动迁移，避免静默破坏未在 PR CI 执行的 workflow。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
     groups:
       github-actions:
         patterns:

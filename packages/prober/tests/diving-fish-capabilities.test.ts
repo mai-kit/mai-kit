@@ -25,7 +25,7 @@ function assertConditionalApi(): void {
     await developerPlayer.getVersionScores(["maimai でらっくす PRiSM"]);
   })();
 }
-void assertConditionalApi;
+assert.equal(typeof assertConditionalApi, "function");
 
 const record = {
   achievements: 100.5,

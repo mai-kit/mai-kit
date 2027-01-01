@@ -201,10 +201,20 @@ function sumRating(scores: readonly (Score & { dx_rating: number })[]): number {
 }
 
 function mapLevelIndex(value: number, field: string): LevelIndex {
-  if (value !== 0 && value !== 1 && value !== 2 && value !== 3 && value !== 4) {
-    throw invalidField(field, value);
+  switch (value) {
+    case 0:
+      return LevelIndex.BASIC;
+    case 1:
+      return LevelIndex.ADVANCED;
+    case 2:
+      return LevelIndex.EXPERT;
+    case 3:
+      return LevelIndex.MASTER;
+    case 4:
+      return LevelIndex.RE_MASTER;
+    default:
+      throw invalidField(field, value);
   }
-  return value;
 }
 
 function assertFiniteNumber(value: number, field: string): void {
