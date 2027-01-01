@@ -1,5 +1,12 @@
 # @mai-kit/analysis
 
+## 0.1.5
+
+### Patch Changes
+
+- Updated dependencies [89dedf0]
+  - @mai-kit/prober@0.3.2
+
 ## 0.1.4
 
 ### Patch Changes

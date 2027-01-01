@@ -1,5 +1,11 @@
 # @mai-kit/database
 
+## 0.3.1
+
+### Patch Changes
+
+- 89dedf0: 升级运行时依赖（`zod` 至 `^4.6.7`、`satori` 至 `^0.67.2`、`react` 至 `^19.3.1`），修复相关安全告警并验证 Node 与 Web 渲染。
+
 ## 0.3.0
 
 ### Minor Changes
